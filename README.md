@@ -3,9 +3,9 @@
 # TASKFLOW
 
 ## Integrantes
-João Gabriel
-Luã
-Luíz
+João Gabriel Lindoso <br/>
+Luã Henrique Kirchheim <br/>
+Luiz Marthus Cavalcante
 
 ## Tema escolhido
 Gerenciador de Tarefas
