@@ -4,7 +4,7 @@
 
 ## Integrantes
 João Gabriel <br/>
-Luã
+Luã <br/>
 L. Marthus Cavalcante
 
 ## Tema escolhido
