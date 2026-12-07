@@ -5,7 +5,7 @@
 ## Integrantes
 João Gabriel
 Luã
-Luíz
+L. Marthus Cavalcante
 
 ## Tema escolhido
 Gerenciador de Tarefas
