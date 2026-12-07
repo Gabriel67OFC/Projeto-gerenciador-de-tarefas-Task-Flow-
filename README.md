@@ -3,7 +3,7 @@
 # TASKFLOW
 
 ## Integrantes
-João Gabriel
+João Gabriel <br/>
 Luã
 L. Marthus Cavalcante
 
