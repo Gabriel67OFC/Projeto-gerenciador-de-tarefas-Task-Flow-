@@ -214,4 +214,109 @@ nav ul a:hover{
     font-size: 16px;
 }
 
+#sobre p strong{
+    color: #006A61;
+}
 
+
+/*RodaPe*/
+footer{
+    background-color: #FFFFFF;
+    border-top: 1px solid #E5E7EB;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+footer p{
+    color: #6B7280;
+    font-size: 15px;
+}
+
+
+/*Responsividade*/
+
+@media (max-width: 768px){
+    nav{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    nav ul{
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-btn{
+        gap: 15px
+    }
+
+    #inicio{
+        padding: 85px 22px;
+        min-height: 500px;
+    }
+
+    #inicio h1{
+        font-size: 38px;
+    }
+
+    #inicio p{
+        font-size: 15px;
+    }
+
+    #funcionalidades{
+        padding: 75px 22px;
+    }
+
+    #funcionalidades h2, #sobre h2{
+        font-size: 29px;
+    }
+
+    .lista-funcionalidades{
+        grid-template-columns: 1fr;
+    }
+
+    #sobre{
+        padding: 75px 22px;
+    }
+}
+
+@media (max-width: 480px){
+
+    nav{
+        padding:  18px 15px;
+    }
+
+    .logo{
+        font-size: 23px;
+    }
+
+    nav ul a{
+        font-size: 13px;
+    }
+
+    .nav-btn{
+        gap: 18px;
+    }
+
+    .nav-btn a{
+        font-size: 14px;
+    }
+
+    .nav-btn a:last-child{
+        padding: 9px 14px;
+    }
+
+    #inicio h1{
+        font-size: 32px;
+    }
+
+    #funcionalidades h2, #sobre h2{
+        font-size: 26px;
+    }
+
+    .lista-funcionalidades article{
+        padding: 25px;
+    }
+}
