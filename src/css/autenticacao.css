@@ -1,0 +1,215 @@
+/*Configuracoes Gerais*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #173d37, #315E55, )#A5B9A8;
+}
+
+main{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+
+/*Formularios*/
+#area-cadastro, #area-login{
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    animation: aparecer 0.6s ease;
+}
+
+#area-cadastro{
+    max-width: 520px;
+}
+
+#area-login{
+    max-width: 440px;
+}
+
+
+/*Titulos*/
+.area-titulo{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.area-titulo h1{
+    color: #006a61;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+
+/*Campos*/
+.area-nome, .area-usuario, .area-email, .area-senha, .senha-cadastro, .area-confirma-senha{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label{
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+input:not([type="checkbox"]){
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #1F2937;
+    background-color: #FFFF;
+    transition: 0.3s;
+}
+
+input:not([type="checkbox"]):focus{
+    border-color: #006a61;
+    box-shadow: 0 0 0 3px rgba(0, 106, 97, 0.10);
+}
+
+input::placeholder{
+    color: #9CA3AF;
+}
+
+
+/*Campo de Senhas*/
+.area-senhas{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.area-senhas > div {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*Lembrar da senha*/
+.lembrar-senha{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.lembrar-senha input{
+    accent-color: #006A61;
+}
+
+.lembrar-senha label{
+    margin: 0;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.lembrar-senha a{
+    margin-left: auto;
+    font-size: 13px;
+    color: #006A61;
+    text-decoration: none;
+}
+
+
+/*Avisos*/
+#aviso-senha, #aviso-log{
+    font-size: 13px;
+    color: #DC2626;
+    margin-bottom: 12px;
+}
+
+
+/*Botoes e links*/
+.area-botao{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.area-botao button{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #006A61;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.area-botao button:hover{
+    background-color: #004F49;
+    transform: translateY(-2px);
+}
+
+.area-botao a{
+    font-size: 13px;
+    color: #006A61;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.area-botao a:hover, .lembrar-senha a:hover{
+    text-decoration: underline;
+}
+
+
+/*Animacao*/
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/*Responsividade*/
+@media (max-width: 550px){
+    #area-cadastro{
+        padding: 30px 22px;
+    }
+
+    .area-titulo h1{
+        font-size: 26px;
+    }
+
+    .area-senhas{
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 350px){
+    .lembrar-senha a {
+        margin-left: 0;
+        width: 100%;
+    }
+}
