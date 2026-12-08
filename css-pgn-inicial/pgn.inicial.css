@@ -1,0 +1,151 @@
+/*CONFIGURACOES GERAIS*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F9FAFB;
+    color: #1F2937;
+    line-height: 1.6;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+section{
+    scroll-margin-top: 90px;
+}
+
+
+/* Cabecalho e Navegacao */
+header{
+    width: 100%;
+    background-color: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav{
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo{
+    font-size: 35px;
+    font-weight: bold;
+    color:  #006A61;
+    letter-spacing: -1px;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+nav ul a{
+    font-size: 20px;
+    color: #4B5563;
+    transition: 0.3s;
+}
+
+nav ul a:hover{
+    color: #006A61;
+}
+
+.nav-btn{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-btn a:first-child{
+    color:  #006A61;
+    font-weight: 600;
+}
+
+.nav-btn a:last-child{
+    background-color: #006A61;
+    color: #E5E7EB;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-btn a:last-child:hover{
+    background-color: #004F49;
+    transform: translateY(-2px);
+}
+
+/*SECAO DE INICIO*/
+
+#inicio{
+    min-height: 570px;
+    padding: 110px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg,#F0F5F3 #FFFFFF );
+}
+
+#inicio h1{
+    max-width: 800px;
+    font-size: 52px;
+    line-height: 1.15;
+    color: #1F2937;
+    margin-bottom: 25px;
+    letter-spacing: -1.5px;
+}
+
+#inicio p{
+    max-width: 650px;
+    font-size: 17px;
+    color:#6B7280;
+    margin-bottom: 35px;
+}
+
+.btn-cta{
+    display: inline-block;
+    background-color: #006A61;
+    color: #FFFFFF;
+    padding: 15px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-cta:hover{
+    background-color: #004F49;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 106, 97, 0.18);
+}
+
+
+/*Funcionalidades*/
+#funcionalidades{
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 30px;
+    text-align: center;
+}
+
