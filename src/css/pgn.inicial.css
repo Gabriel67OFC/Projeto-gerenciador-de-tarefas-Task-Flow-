@@ -149,3 +149,69 @@ nav ul a:hover{
     text-align: center;
 }
 
+#funcionalidades h2, #sobre h2{
+    font-size: 36px;
+    color: #1F2937;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+#funcionalidades > p{
+    max-width: 700px;
+    margin: 0 auto 55px;
+    color: #6B7280;
+    font-size: 16px;
+}
+
+.lista-funcionalidades{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.lista-funcionalidades article{
+    background-color: #FFFFFF;
+    padding: 35px;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.lista-funcionalidades article:hover{
+    transform: translateY(-1.5px);
+    border-color: #006A61;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.lista-funcionalidades h3{
+    color: #006A61;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.lista-funcionalidades p{
+    color: #6B7280;
+    font-size: 15px;
+}
+
+
+/*Sobre o TaskFlow*/
+#sobre{
+    padding: 100px 30px;
+    background-color: #F0F5F3;
+    text-align: center;
+}
+
+#sobre h2{
+    margin-bottom: 25px;
+}
+
+#sobre p{
+    max-width: 800px;
+    margin: 0 auto 20px;
+    color: #4B5563;
+    font-size: 16px;
+}
+
+
