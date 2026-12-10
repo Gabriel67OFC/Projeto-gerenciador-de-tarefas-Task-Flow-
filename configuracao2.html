@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,37 +10,64 @@
 
 <body>
 
-    <div class="config-conteudo">
-        <h1>Para que você vai usar o TaskFlow?</h1>
-        <p>Escolha a opção que melhor representa seu principal objetivo.</p>
+    <main>
+        <section class="config-container">
 
-        <form id="form-rotina">
-            <div class="opcoes">
-
-                <label class="pill">
-                    <input type="radio" name="uso" value="profissional" required>
-                    <span>Profissional</span>
-                </label>
-
-
-                <label class="pill">
-                    <input type="radio" name="uso" value="pessoal">
-                    <span>Pessoal</span>
-                </label>
-
-                <label class="pill">
-                    <input type="radio" name="uso" value="estudos">
-                    <span>Estudos</span>
-                </label>
-
+            <div class="config-cabecalho">
+                <a href="configuracao2.html" class="logo">TaskFlow</a>
+                <span>Configuração inicial</span>
             </div>
 
-            <div class="config-acoes">
-                <button type="button" id="btn-voltar">Voltar</button>
-                <button type="button" id="btn-continuar" disabled>Continuar</button>
+            <div class="progresso">
+                <div class="progresso-info">
+                    <span>Etapa 2 de 3</span>
+                    <span>66%</span>
+                </div>
+
+                <div class="progresso-barra">
+                    <div class="progresso-preenchimento etapa-2"></div>
+                </div>
             </div>
-        </form>
-    </div>
+
+            <div class="config-conteudo">
+                <h1>Para que você vai usar o TaskFlow?</h1>
+                <p>Escolha a opção que melhor representa seu principal objetivo.</p>
+
+                <form id="form-rotina">
+                    <div class="opcoes">
+
+                        <label class="pill">
+                            <input type="radio" name="uso" value="profissional" required>
+                            <span>Profissional</span>
+                        </label>
+
+
+                        <label class="pill">
+                            <input type="radio" name="uso" value="pessoal">
+                            <span>Pessoal</span>
+                        </label>
+
+                        <label class="pill">
+                            <input type="radio" name="uso" value="estudos">
+                            <span>Estudos</span>
+                        </label>
+
+                    </div>
+
+                    <div class="config-acoes">
+                        <button type="button" id="btn-voltar">Voltar</button>
+                        <button type="button" id="btn-continuar" disabled>Continuar</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+
+
+        </section>
+    </main>
 
 </body>
+
 </html>

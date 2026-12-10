@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/css/dashboard.css">
+    <title>Dashboard | TaskFlow</title>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="#">TaskFlow</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item">Dashboard</a>
+                <a href="#" class="menu-item">Calendário</a>
+                <a href="#" class="menu-item">Minhas tarefas</a>
+                <a href="#" class="menu-item">Estatísticas</a>
+                <a href="#" class="menu-item">Configurações</a>
+            </nav>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div class="saudacao">
+                    <h1>Olá, <span id="nome-usuario">Visitante</span></h1>
+                    <p>Aqui está o resumo da sua rotina.</p>
+                </div>
+
+                <div class="header-acoes">
+                    <button id="btn-criar-tarefa" type="button">+ Criar tarefa</button>
+                    <button id="btn-pesquisar-tarefa" type="button" aria-label="Pesquisar">⌕</button>
+                    <button id="btn-notificacoes" type="button" aria-label="Notificações">🔔</button>
+                    <div class="perfil-container">
+                        <label for="input-foto" class="perfil" title="Alterar foto de perfil">
+                            <img src="src/img/Silhueta da pessoa.png" alt="Foto de perfil" id="foto-perfil">
+                        </label>
+
+                        <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" hidden>
+                    </div>
+                </div>
+            </header>
+
+            <section class="painel-informacoes">
+                <article class="card-informacoes">
+                    <h2>Informações gerais</h2>
+
+                    <div class="resumo-principal">
+                        <div>
+                            <strong id="total-tarefas">0</strong>
+                            <span>Tarefas no total</span>
+                        </div>
+
+                        <div>
+                            <strong id="total-concluidas">0</strong>
+                            <span>Concluídas</span>
+                        </div>
+                    </div>
+
+                    <div class="resumo-secundario">
+                        <div>
+                            <strong id="total-pendentes">0</strong>
+                            <span>Pendentes</span>
+                        </div>
+
+                        <div>
+                            <strong id="total-andamento">0</strong>
+                            <span>Em andamento</span>
+                        </div>
+
+                        <div>
+                            <strong id="total-atrasadas">0</strong>
+                            <span>Atrasadas</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="card-progresso">
+                    <h2>Progresso semanal</h2>
+                    <div id="grafico-semanal">
+
+                    </div>
+                </article>
+
+
+                <article class="card-progresso">
+                    <h2>Progresso mensal</h2>
+                    <div id="grafico-mensal">
+
+                    </div>
+                </article>
+            </section>
+
+
+            <section class="painel-tarefas">
+                <article class="card-metas">
+                    <h2>Metas do mês</h2>
+
+                    <div id="lista-metas">
+                        <p>Nenhuma meta cadastrada.</p>
+                    </div>
+                </article>
+
+
+                <section class="tarefas-andamento">
+                    <div class="titulo-tarefas">
+                        <h2>Tarefas em andamento</h2>
+                        <button id="btn-ver-todas">Ver todas</button>
+                    </div>
+
+                    <div class="lista-tarefas" id="lista-tarefas">
+
+
+                        <article class="card-adicionar">
+                            <button id="btn-adicionar-tarefas">+ Adicionar tarefa</button>
+                        </article>
+
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

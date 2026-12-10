@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    background-color: #F9F9FF;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input{
+    font-family: inherit;
+}
+
+
+/*Container Principal*/
+.dashboard-container{
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px;
+    gap: 28px;
+}
+
+
+/*Sidebar*/
+.sidebar{
+    width: 190px;
+    min-width: 190px;
+    background-color: #fff;
+    border: 1px solid #EAEAEA;
+    border-radius: 25px;
+    padding: 30px 17px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo{
+    margin-bottom: 45px;
+    padding-left: 12px;
+}
+
+.sidebar-logo a{
+    color: black;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.sidebar-menu{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item{
+    display: flex;
+    align-items: center;
+    padding: 13px 12px;
+    border-radius: 10px;
+    color: #777777;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover{
+    background-color: #F9F6F0;
+    color: black;
+}
+
+.menu-item.ativo{
+    background-color: black;
+    color: #fff;
+}
+
+
+/*Conteudo Principal*/
+.dashboard-main{
+    flex: 1;
+    min-width: 0;
+}
+
+
+/*Cabecalho*/
+.dashboard-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.saudacao h1{
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.saudacao p{
+    color: #777777;
+    font-size: 16px;
+}
+
+.header-acoes{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-acoes button{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EAEAEA;
+    border-radius: 50%;
+    background-color: #fff;
+    color: black;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.header-acoes button svg{
+    width: 18px;
+    height: 18px;
+    stroke: black;
+}
+
+.header-acoes button:hover{
+    background-color: #F9F6F0;
+}
+
+#btn-criar-tarefa{
+    width: auto;
+    height: auto;
+    padding: 12px 22px;
+    gap: 6px;
+    border: none;
+    border-radius: 25px;
+    background-color: #006A61;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#btn-criar-tarefa:hover{
+    background-color: #00534C;
+}
+
+.perfil{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F9F6F0;
+    color: #006A61;
+    border: 1px solid #EAEAEA;
+    border-radius: 50%;
+    overflow: hidden;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.perfil:hover{
+    border-color: #006A61;
+}
+
+#foto-perfil{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/*Paineis de Inofrmacoes*/
+.painel-informacoes{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;   
+}
+
+.painel-informacoes article{
+    min-width: 0;
+    min-height: 220px;
+    padding: 24px;
+    background-color: #fff;
+    border: 1px solid #EAEAEA;
+    border-radius: 22px;
+}
+
+.painel-informacoes h2{
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+
+/*Card de Informacoes Gerais*/
+.card-informacoes{
+    background-color: #006A61 !important;
+    color: #fff;
+    border: none !important;
+}
+
+.resumo-principal{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.resumo-principal div, .resumo-secundario div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.resumo-principal strong{
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.resumo-principal span{
+    color: #fff;
+    font-size: 13px;
+}
+
+.resumo-secundario{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.resumo-secundario div{
+    background-color: #00534C;
+    border-radius: 13px;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.resumo-secundario strong{
+    font-size: 22px;
+}
+
+.resumo-secundario span{
+    color: #D0D0D0;
+    font-size: 15px;
+}
