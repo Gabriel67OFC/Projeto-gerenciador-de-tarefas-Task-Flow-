@@ -38,7 +38,7 @@ formCadastro.addEventListener("submit", (e) =>{
         nome: nome.toLowerCase(),
         usuario: usuario.toLowerCase(),
         email: email.toLowerCase(),
-        senha: senha.toLowerCase(),
+        senha: senha
     }
 
 
