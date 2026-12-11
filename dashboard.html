@@ -1,31 +1,38 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="src/css/dashboard.css">
     <title>Dashboard | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="src/css/dashboard.css">
+    <script src="src/js/dashboard.js" defer></script>
 </head>
 
 <body>
-
     <div class="dashboard-container">
 
-        <aside class="sidebar">
+        <div class="sidebar-fundo" id="sidebar-fundo"></div>
 
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-logo">
-                <a href="#">TaskFlow</a>
+                <a href="pgn-inicial.html">TaskFlow</a>
             </div>
 
-            <nav class="sidebar-menu">
-                <a href="#" class="menu-item">Dashboard</a>
-                <a href="#" class="menu-item">Calendário</a>
-                <a href="#" class="menu-item">Minhas tarefas</a>
-                <a href="#" class="menu-item">Estatísticas</a>
-                <a href="#" class="menu-item">Configurações</a>
+            <nav class="sidebar-menu" aria-label="Menu do dashboard">
+                <a href="dashboard.html" class="menu-item ativo" aria-current="page">Dashboard</a>
+                <a href="#" class="menu-item" data-em-breve>Calendário</a>
+                <a href="#" class="menu-item" data-em-breve>Minhas tarefas</a>
+                <a href="#" class="menu-item" data-em-breve>Estatísticas</a>
+                <a href="#" class="menu-item" data-em-breve>Configurações</a>
             </nav>
 
+            <a href="pgn-inicial.html" class="menu-item menu-sair">Sair</a>
         </aside>
 
 
@@ -34,25 +41,32 @@
             <header class="dashboard-header">
 
                 <div class="saudacao">
-                    <h1>Olá, <span id="nome-usuario">Visitante</span></h1>
-                    <p>Aqui está o resumo da sua rotina.</p>
+                    <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menu"
+                        aria-controls="sidebar" aria-expanded="false">☰</button>
+                    <div>
+                        <h1>Olá, <span id="nome-usuario">Visitante</span></h1>
+                        <p>Aqui está o resumo da sua rotina.</p>
+                    </div>
                 </div>
 
                 <div class="header-acoes">
+                    <label class="busca" for="busca-tarefa">
+                        <span class="busca-icone" aria-hidden="true">⌕</span>
+                        <input type="search" id="busca-tarefa" placeholder="Pesquisar tarefas" autocomplete="off">
+                    </label>
                     <button id="btn-criar-tarefa" type="button">+ Criar tarefa</button>
-                    <button id="btn-pesquisar-tarefa" type="button" aria-label="Pesquisar">⌕</button>
+                    <button id="btn-tema" type="button" aria-label="Alternar modo escuro">🌙</button>
                     <button id="btn-notificacoes" type="button" aria-label="Notificações">🔔</button>
                     <div class="perfil-container">
                         <label for="input-foto" class="perfil" title="Alterar foto de perfil">
                             <img src="src/img/Silhueta da pessoa.png" alt="Foto de perfil" id="foto-perfil">
                         </label>
-
                         <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" hidden>
                     </div>
                 </div>
             </header>
 
-            <section class="painel-informacoes">
+            <section class="painel-informacoes" aria-label="Resumo">
                 <article class="card-informacoes">
                     <h2>Informações gerais</h2>
 
@@ -61,7 +75,6 @@
                             <strong id="total-tarefas">0</strong>
                             <span>Tarefas no total</span>
                         </div>
-
                         <div>
                             <strong id="total-concluidas">0</strong>
                             <span>Concluídas</span>
@@ -73,12 +86,10 @@
                             <strong id="total-pendentes">0</strong>
                             <span>Pendentes</span>
                         </div>
-
                         <div>
                             <strong id="total-andamento">0</strong>
                             <span>Em andamento</span>
                         </div>
-
                         <div>
                             <strong id="total-atrasadas">0</strong>
                             <span>Atrasadas</span>
@@ -86,20 +97,14 @@
                     </div>
                 </article>
 
-
                 <article class="card-progresso">
                     <h2>Progresso semanal</h2>
-                    <div id="grafico-semanal">
-
-                    </div>
+                    <div id="grafico-semanal"></div>
                 </article>
-
 
                 <article class="card-progresso">
                     <h2>Progresso mensal</h2>
-                    <div id="grafico-mensal">
-
-                    </div>
+                    <div id="grafico-mensal"></div>
                 </article>
             </section>
 
@@ -108,30 +113,86 @@
                 <article class="card-metas">
                     <h2>Metas do mês</h2>
 
-                    <div id="lista-metas">
-                        <p>Nenhuma meta cadastrada.</p>
-                    </div>
+                    <form id="form-meta" class="form-meta">
+                        <input type="text" id="input-meta" maxlength="50" placeholder="Nova meta"
+                            aria-label="Nova meta">
+                        <button type="submit">Adicionar</button>
+                    </form>
+
+                    <ul id="lista-metas"></ul>
                 </article>
 
 
                 <section class="tarefas-andamento">
                     <div class="titulo-tarefas">
-                        <h2>Tarefas em andamento</h2>
-                        <button id="btn-ver-todas">Ver todas</button>
+                        <h2 id="titulo-lista">Tarefas em andamento</h2>
+                        <button id="btn-ver-todas" type="button">Ver todas</button>
                     </div>
 
-                    <div class="lista-tarefas" id="lista-tarefas">
-
-
-                        <article class="card-adicionar">
-                            <button id="btn-adicionar-tarefas">+ Adicionar tarefa</button>
-                        </article>
-
-                    </div>
+                    <div class="lista-tarefas" id="lista-tarefas"></div>
                 </section>
             </section>
+
+            <footer class="dashboard-footer">
+                <p>&copy; 2026 TaskFlow. Todos os direitos reservados.</p>
+                <p>Integrantes: Nome 1, Nome 2 e Nome 3</p>
+                <p><a href="pgn-inicial.html">Início</a> · <a href="login.html">Login</a> ·
+                    <a href="cadastro.html">Criar conta</a></p>
+            </footer>
         </main>
     </div>
+
+
+    <dialog id="modal-tarefa" aria-labelledby="titulo-modal">
+        <form id="form-tarefa" novalidate>
+            <h2 id="titulo-modal">Nova tarefa</h2>
+
+            <label for="tarefa-titulo">Título</label>
+            <input type="text" id="tarefa-titulo" maxlength="60" placeholder="Ex.: Estudar para a prova de JavaScript">
+            <small class="erro" id="erro-titulo" role="alert"></small>
+
+            <div class="linha">
+                <div>
+                    <label for="tarefa-categoria">Categoria</label>
+                    <select id="tarefa-categoria">
+                        <option value="Estudos">Estudos</option>
+                        <option value="Trabalho">Trabalho</option>
+                        <option value="Pessoal">Pessoal</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tarefa-prioridade">Prioridade</label>
+                    <select id="tarefa-prioridade">
+                        <option value="baixa">Baixa</option>
+                        <option value="media" selected>Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="linha">
+                <div>
+                    <label for="tarefa-prazo">Prazo</label>
+                    <input type="date" id="tarefa-prazo">
+                    <small class="erro" id="erro-prazo" role="alert"></small>
+                </div>
+                <div>
+                    <label for="tarefa-status">Status</label>
+                    <select id="tarefa-status">
+                        <option value="pendente">Pendente</option>
+                        <option value="andamento">Em andamento</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-acoes">
+                <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                <button type="submit" class="btn-primario">Salvar tarefa</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 
 </html>
