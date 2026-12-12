@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="src/css/calendario.css">
+
+    <title>Calendário | TaskFlow</title>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <a href="dashboard.html">TaskFlow</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" >Dashboard</a>
+                <a href="calendario.html"class="menu-item">Calendário</a>
+                <a href="menu-item">Minhas tarefas</a>
+                <a href="menu-item">Estatísticas</a>
+                <a href="menu-item">Configurações</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="pagina-header">
+                <div>
+                    <h1>Calendário</h1>
+                    <p>Organize seus compromissos e acompanhe seus prazos.</p>
+                </div>
+
+                <button type="button" id="btn-criar-evento">
+                    + Novo compromisso
+                </button>
+            </header>
+
+
+            <section class="calendario-layout">
+                <article class="calendario-card">
+                    <div class="calendario-topo">
+                        <div>
+                            <h2 id="mes-ano">Dezembro 2026</h2>
+                            <p>Vizualização mensal</p>
+                        </div>
+
+                        <div class="calendario-navegacao">
+                            <button id="mes-anterior" type="button" aria-label="Mês anterior" &#8249></button>
+                        </div>
+                    </div>
+
+
+                    <div class="calendario-grade">
+                        <div class="dia-semana">Dom</div>
+                        <div class="dia-semana">Seg</div>
+                        <div class="dia-semana">Ter</div>
+                        <div class="dia-semana">Qua</div>
+                        <div class="dia-semana">Qui</div>
+                        <div class="dia-semana">Sex</div>
+                        <div class="dia-semana">Sáb</div>
+
+                        <div class="dias" id="dias-calendario">
+
+
+                            <!-- Dias gerados pelo JavaScript -->
+
+
+                        </div>
+                    </div>
+
+
+                    <div class="calendario-legenda">
+
+                        <div>
+                            <span class="legenda-ponto-verde"></span>
+                            <span>Estudos</span>
+                        </div>
+
+                        <div>
+                            <span class="legenda-ponto-dourado"></span>
+                            <span>Trabalho</span>
+                        </div>
+
+                        <div>
+                            <span class="legenda-ponto-cinza"></span>
+                            <span>Pessoal</span>
+                        </div>
+                    </div>
+
+
+
+                    <aside class="compromisso-card">
+
+                        <div class="compromisso-topo">
+                            <div>
+                                <h2>Compromissos</h2>
+                                <p id="data-selecionada">Selecione um dia</p>
+                            </div>
+
+                            <span class="compromisso-icone">✦</span>
+                        </div>
+
+                        <div class="lista-compromisso" id="lista-compromissos">
+
+                            <div class="sem-compromissos">
+                                <span>📅</span>
+                                <h3>Nenhum compromisso</h3>
+                                <p>Selecione um dia para visualizar seus compromissos.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-adicionar-evento" id="btn-adicionar-evento">
+                            + Adicionar compromisso
+                        </button>
+                    </aside>
+                </article>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
