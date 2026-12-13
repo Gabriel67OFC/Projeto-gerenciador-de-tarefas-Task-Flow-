@@ -15,183 +15,139 @@
 </head>
 
 <body>
-    <div class="dashboard-container">
 
-        <div class="sidebar-fundo" id="sidebar-fundo"></div>
+    <!-- BARRA LATERAL (Padrão igual ao Calendário) -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="pgn-inicial.html">TaskFlow</a>
+        </div>
 
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-logo">
-                <a href="pgn-inicial.html">TaskFlow</a>
+        <nav class="sidebar-menu" aria-label="Menu do dashboard">
+            <a href="dashboard.html" class="menu-item ativo" aria-current="page">Dashboard</a>
+            <a href="calendario.html" class="menu-item">Calendário</a>
+            <a href="#" class="menu-item">Minhas tarefas</a>
+            <a href="#" class="menu-item">Estatísticas</a>
+            <a href="#" class="menu-item">Configurações</a>
+        </nav>
+
+        <button type="button" class="menu-item menu-sair" id="btn-sair">Sair</button>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- Cabeçalho -->
+        <header class="dash-topo">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Aqui está o resumo da sua rotina.</p>
             </div>
+            <button type="button" class="btn-primario">+ Nova tarefa</button>
+        </header>
 
-            <nav class="sidebar-menu" aria-label="Menu do dashboard">
-                <a href="dashboard.html" class="menu-item ativo" aria-current="page">Dashboard</a>
-                <a href="#" class="menu-item" data-em-breve>Calendário</a>
-                <a href="#" class="menu-item" data-em-breve>Minhas tarefas</a>
-                <a href="#" class="menu-item" data-em-breve>Estatísticas</a>
-                <a href="#" class="menu-item" data-em-breve>Configurações</a>
-            </nav>
+        <!-- Linha 1: Cards de Resumo e Progresso -->
+        <section class="grid-superior">
 
-            <a href="pgn-inicial.html" class="menu-item menu-sair">Sair</a>
-        </aside>
+            <!-- Card Verde Principal -->
+            <div class="card card-destaque">
+                <h3>Informações gerais</h3>
 
-
-        <main class="dashboard-main">
-
-            <header class="dashboard-header">
-
-                <div class="saudacao">
-                    <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menu"
-                        aria-controls="sidebar" aria-expanded="false">☰</button>
+                <div class="numeros-principais">
                     <div>
-                        <h1>Olá, <span id="nome-usuario">Visitante</span></h1>
-                        <p>Aqui está o resumo da sua rotina.</p>
+                        <span class="numero-grande">0</span>
+                        <span class="legenda">Tarefas no total</span>
+                    </div>
+                    <div>
+                        <span class="numero-grande">0</span>
+                        <span class="legenda">Concluídas</span>
                     </div>
                 </div>
 
-                <div class="header-acoes">
-                    <label class="busca" for="busca-tarefa">
-                        <span class="busca-icone" aria-hidden="true">⌕</span>
-                        <input type="search" id="busca-tarefa" placeholder="Pesquisar tarefas" autocomplete="off">
-                    </label>
-                    <button id="btn-criar-tarefa" type="button">+ Criar tarefa</button>
-                    <button id="btn-tema" type="button" aria-label="Alternar modo escuro">🌙</button>
-                    <button id="btn-notificacoes" type="button" aria-label="Notificações">🔔</button>
-                    <div class="perfil-container">
-                        <label for="input-foto" class="perfil" title="Alterar foto de perfil">
-                            <img src="src/img/Silhueta da pessoa.png" alt="Foto de perfil" id="foto-perfil">
-                        </label>
-                        <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" hidden>
+                <div class="mini-cards">
+                    <div class="mini-card">
+                        <strong>0</strong>
+                        <span>Pendentes</span>
                     </div>
-                </div>
-            </header>
-
-            <section class="painel-informacoes" aria-label="Resumo">
-                <article class="card-informacoes">
-                    <h2>Informações gerais</h2>
-
-                    <div class="resumo-principal">
-                        <div>
-                            <strong id="total-tarefas">0</strong>
-                            <span>Tarefas no total</span>
-                        </div>
-                        <div>
-                            <strong id="total-concluidas">0</strong>
-                            <span>Concluídas</span>
-                        </div>
+                    <div class="mini-card">
+                        <strong>0</strong>
+                        <span>Em andamento</span>
                     </div>
-
-                    <div class="resumo-secundario">
-                        <div>
-                            <strong id="total-pendentes">0</strong>
-                            <span>Pendentes</span>
-                        </div>
-                        <div>
-                            <strong id="total-andamento">0</strong>
-                            <span>Em andamento</span>
-                        </div>
-                        <div>
-                            <strong id="total-atrasadas">0</strong>
-                            <span>Atrasadas</span>
-                        </div>
+                    <div class="mini-card">
+                        <strong>0</strong>
+                        <span>Atrasadas</span>
                     </div>
-                </article>
-
-                <article class="card-progresso">
-                    <h2>Progresso semanal</h2>
-                    <div id="grafico-semanal"></div>
-                </article>
-
-                <article class="card-progresso">
-                    <h2>Progresso mensal</h2>
-                    <div id="grafico-mensal"></div>
-                </article>
-            </section>
-
-
-            <section class="painel-tarefas">
-                <article class="card-metas">
-                    <h2>Metas do mês</h2>
-
-                    <form id="form-meta" class="form-meta">
-                        <input type="text" id="input-meta" maxlength="50" placeholder="Nova meta"
-                            aria-label="Nova meta">
-                        <button type="submit">Adicionar</button>
-                    </form>
-
-                    <ul id="lista-metas"></ul>
-                </article>
-
-
-                <section class="tarefas-andamento">
-                    <div class="titulo-tarefas">
-                        <h2 id="titulo-lista">Tarefas em andamento</h2>
-                        <button id="btn-ver-todas" type="button">Ver todas</button>
-                    </div>
-
-                    <div class="lista-tarefas" id="lista-tarefas"></div>
-                </section>
-            </section>
-
-            <footer class="dashboard-footer">
-                <p>&copy; 2026 TaskFlow. Todos os direitos reservados.</p>
-                <p><a href="pgn-inicial.html">Início</a> · <a href="login.html">Login</a> ·
-                    <a href="cadastro.html">Criar conta</a></p>
-            </footer>
-        </main>
-    </div>
-
-
-    <dialog id="modal-tarefa" aria-labelledby="titulo-modal">
-        <form id="form-tarefa" novalidate>
-            <h2 id="titulo-modal">Nova tarefa</h2>
-
-            <label for="tarefa-titulo">Título</label>
-            <input type="text" id="tarefa-titulo" maxlength="60" placeholder="Ex.: Estudar para a prova de JavaScript">
-            <small class="erro" id="erro-titulo" role="alert"></small>
-
-            <div class="linha">
-                <div>
-                    <label for="tarefa-categoria">Categoria</label>
-                    <select id="tarefa-categoria">
-                        <option value="Estudos">Estudos</option>
-                        <option value="Trabalho">Trabalho</option>
-                        <option value="Pessoal">Pessoal</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="tarefa-prioridade">Prioridade</label>
-                    <select id="tarefa-prioridade">
-                        <option value="baixa">Baixa</option>
-                        <option value="media" selected>Média</option>
-                        <option value="alta">Alta</option>
-                    </select>
                 </div>
             </div>
 
-            <div class="linha">
-                <div>
-                    <label for="tarefa-prazo">Prazo</label>
-                    <input type="date" id="tarefa-prazo">
-                    <small class="erro" id="erro-prazo" role="alert"></small>
-                </div>
-                <div>
-                    <label for="tarefa-status">Status</label>
-                    <select id="tarefa-status">
-                        <option value="pendente">Pendente</option>
-                        <option value="andamento">Em andamento</option>
-                    </select>
+            <!-- Progresso Semanal -->
+            <div class="card">
+                <h3>Progresso semanal</h3>
+                <div class="area-vazia">
+                    <p>Nenhuma tarefa registrada nesta semana.</p>
                 </div>
             </div>
 
-            <div class="modal-acoes">
-                <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
-                <button type="submit" class="btn-primario">Salvar tarefa</button>
+            <!-- Progresso Mensal -->
+            <div class="card">
+                <h3>Progresso mensal</h3>
+                <div class="area-vazia">
+                    <p>Nenhuma tarefa registrada neste mês.</p>
+                </div>
             </div>
-        </form>
+
+        </section>
+
+        <!-- Linha 2: Metas e Tarefas em Andamento -->
+        <section class="grid-inferior">
+
+            <!-- Metas do Mês -->
+            <div class="card">
+                <h3>Metas do mês</h3>
+                <form class="form-meta">
+                    <input type="text" placeholder="Nova meta..." aria-label="Nova meta">
+                    <button type="submit" class="btn-primario">Adicionar</button>
+                </form>
+                <div class="area-vazia">
+                    <p>Você ainda não adicionou metas para este mês.</p>
+                </div>
+            </div>
+
+            <!-- Tarefas em Andamento -->
+            <div class="card">
+                <div class="card-cabecalho">
+                    <h3>Tarefas em andamento</h3>
+                    <a href="#" class="link-ver-todas">Ver todas</a>
+                </div>
+                <div class="area-vazia">
+                    <p>Nenhuma tarefa em andamento no momento.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
+    <dialog id="modal-sair" class="modal-sair">
+        <div class="modal-conteudo">
+            <h3>Sair da conta?</h3>
+            <p>Você precisará fazer login novamente para acessar suas tarefas e seu calendário.</p>
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">Sair da conta</a>
+            </div>
+        </div>
     </dialog>
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body>
+    <script>
+        const modalSair = document.getElementById('modal-sair');
+        const btnSair = document.getElementById('btn-sair');
+        const btnCancelar = document.getElementById('btn-cancelar');
+
+        btnSair.addEventListener('click', () => modalSair.showModal());
+        btnCancelar.addEventListener('click', () => modalSair.close());
+    </script>
+
+    <body>
 
 </html>

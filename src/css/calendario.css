@@ -2,162 +2,224 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Space Grotesk", sans-serif;
 }
 
-body{
-    min-height: 100vh;
-    background-color:  #F9F9FF;
-    color: #222222;
-    font-family: "Space Groteskt", sans-serif;
-}
-
-button{
-    font-family: inherit;
-    cursor: pointer;
-}
-
-
-/*Container Principal*/
-.dashboard-container{
-    display: flex;
-    width: 100%;
-    min-height: 100vh;
-    padding: 35px;
-    gap: 28px;
-}
 
 
 /*Sidebar*/
+body{
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #F8F9FA;
+}
+
 .sidebar{
-    width: 190px;
-    min-width: 190px;
-    background-color: #fff;
-    border: 1px solid #EAEAEA;
-    border-radius: 25px;
-    padding: 30px 17px;
     display: flex;
     flex-direction: column;
+    position: sticky;
+    top: 35px;
+    width: 190px;
+    height: 100vh;
+    padding: 30px 17px;
+    background-color: #FFFFFF;
+    border: 1px solid #EAEAEA;
+    border-radius: 25px;
 }
 
-.sidebar-log{
-    margin-bottom: 45px;
+.sidebar-logo{
+    margin-bottom: 40px;
     padding-left: 12px;
+    
 }
 
-.sidebar-log a{
-    color: #222222;
+.sidebar-logo a{
     font-size: 23px;
     font-weight: 700;
     text-decoration: none;
-    letter-spacing: -1px;
+    color: #222222;
 }
 
-.sidebar-menu{
+.sidebar-menu {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
 .menu-item{
-    display: flex;
-    align-items: center;
+    display: block;
     padding: 13px 12px;
     border-radius: 10px;
     color: #777777;
-    font-size: 15px;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: 0.2s ease
 }
 
-.menu-item:hover{
-    background-color: #F9F6F0;
-    color: #222222;
-}
-
-.menu-item{
+.menu-item:hover , menu-item.ativo{
     background-color: #006A61;
-    color: #fff;
+    color: #FFFFFF;
 }
 
+.menu-sair {
+    margin-top: auto;
+    border: none;
+    background-color: transparent;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    font-size: inherit;
+ }
 
-/* CONTEÚDO PRINCIPAL */
-.dashboard-main{
+.sidebar-fundo { display: none; }
+
+.conteudo-principal{
     flex: 1;
-    min-width: 0;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* JANELA DO CALENDÁRIO */
+.janela-calendario {
+    display: flex;
+    width: 100%;
+    padding: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
+    color: #222222;
+    flex-direction: column;
 }
 
 /* CABEÇALHO */
-.pagina-header{
+.cal-topo {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
-    gap: 20px;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 25px;
+    
 }
 
-.pagina-header h1{
-    font-size: 26px;
+.cal-topo h2 {
+    font-size: 22px;
     margin-bottom: 5px;
 }
 
-.pagina-header p{
+.cal-topo p {
     color: #777777;
-    font-size: 17px;
+    font-size: 14px;
 }
 
-#btn-criar-evento{
-    padding: 12px 20px;
+/* BOTÃO */
+.cal-topo button {
+    padding: 11px 18px;
+    background-color: #006A61;
+    color: #FFFFFF;
     border: none;
     border-radius: 25px;
-    background-color: #006A61;
-    color: #fff;
     font-size: 13px;
     font-weight: 600;
-    transition: 0.2s;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
 }
 
-#btn-criar-evento:hover{
+.cal-topo button:hover {
     background-color: #00534C;
 }
 
-
-/* ORGANIZAÇÃO DO CALENDÁRIO */
-.calendario-layout{
-    display: grid;
-    grid-template-columns: minmax(0,1.8fr) minmax(260px, 0.8fr);
-    gap: 20px;
-    align-items: start;
-}
-.calendario-card, .compromissos-card{
-    background-color: #fff;
+/* ÁREA DO GOOGLE AGENDA */
+.google-agenda {
+    width: 100%;
+    height: 700px;
+    overflow: hidden;
+    border-radius: 12px;
     border: 1px solid #EAEAEA;
-    border-radius: 22px;
+}
+
+.google-agenda iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+/*Botão de sair da conta*/
+.modal-sair {
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-sair::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modal-conteudo {
     padding: 25px;
+    text-align: center;
 }
 
-
-/* TOPO DO CALENDÁRIO */
-.calendario-topo{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 28px;
+.modal-conteudo h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
 }
 
-.calendario-topo h2 {
-    font-size: 30px;
-    margin-bottom: 4px;
-}
-
-.calendario-topo p {
+.modal-conteudo p {
     color: #777777;
-    font-size: 15px;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.4;
 }
 
-.calendario-navegacao {
+.modal-botoes {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
+.btn-cancelar,
+.btn-confirmar-sair {
+    flex: 1;
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-cancelar {
+    background-color: #F0F0F0;
+    color: #333333;
+    border: none;
+}
+
+.btn-confirmar-sair {
+    background-color: #D93025;
+    color: #FFFFFF;
+}
+
+
+
+/* RESPONSIVIDADE */
+@media (max-width: 700px) {
+    .janela-calendario {
+        padding: 15px;
+    }
+
+    .cal-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .google-agenda {
+        height: 550px;
+    }
+}
