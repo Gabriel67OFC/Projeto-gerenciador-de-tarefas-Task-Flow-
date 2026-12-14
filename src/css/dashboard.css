@@ -26,8 +26,7 @@ body {
     font-family: "Space Grotesk", sans-serif;
 }
 
-button,
-input {
+button,input {
     font: inherit;
 }
 
@@ -88,6 +87,10 @@ a {
     transition: 0.2s ease;
 }
 
+.menu-sair{
+    color: var(--vermelho);
+}
+
 .menu-item:hover {
     background: #F4F6F5;
     color: var(--verde);
@@ -101,6 +104,14 @@ a {
 
 .sidebar-rodape {
     margin-top: auto;
+}
+
+.sidebar-rodape .menu-item{
+    color: var(--vermelho);
+}
+
+.sidebar-rodape .menu-item:hover{
+    background: #FDECEA;
 }
 
 
@@ -215,14 +226,13 @@ a {
 }
 
 
-/* =========================
-   RESUMO GERAL
-========================= */
+/*RESUMO GERAL*/
 
 .grid-resumo {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
+    
 }
 
 .grid-resumo .card {
@@ -231,6 +241,14 @@ a {
     align-items: flex-start;
     gap: 12px;
     min-height: 145px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; 
+
+}
+
+.grid-resumo .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    border-color: #D5E5E2;
 }
 
 .card-destaque {
@@ -424,8 +442,7 @@ a {
     gap: 18px;
 }
 
-.metas-card,
-.atividades-card {
+.metas-card, .atividades-card {
     min-height: 250px;
 }
 
@@ -472,9 +489,7 @@ a {
    LISTAS
 ========================= */
 
-.lista-metas,
-.lista-atividades,
-.lista-prazos {
+.lista-metas,.lista-atividades,.lista-prazos {
     display: flex;
     flex-direction: column;
 }

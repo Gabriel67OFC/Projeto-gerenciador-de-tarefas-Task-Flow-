@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estatísticas | TaskFlow</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/estatisticas.css">
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="pgn-inicial.html">TaskFlow</a>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Menu principal">
+
+            <a href="dashboard.html" class="menu-item">
+                Dashboard
+            </a>
+
+            <a href="calendario.html" class="menu-item">
+                Calendário
+            </a>
+
+            <a href="minhas-tarefas.html" class="menu-item">
+                Minhas tarefas
+            </a>
+
+            <a href="estatisticas.html" class="menu-item ativo" aria-current="page">
+                Estatísticas
+            </a>
+
+            <a href="#" class="menu-item" data-em-breve>
+                Configurações
+            </a>
+
+        </nav>
+
+        <div class="sidebar-rodape">
+            <button type="button" class="menu-item menu-sair" id="btn-sair">
+                Sair da conta
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- CABEÇALHO -->
+        <header class="stats-topo">
+
+            <div class="stats-titulo">
+                <h1>Estatísticas</h1>
+                <p>Acompanhe seu desempenho e evolução nas tarefas.</p>
+            </div>
+
+            <div class="stats-filtro">
+                <label for="filtro-periodo">Período</label>
+
+                <select id="filtro-periodo" class="select-periodo">
+                    <option value="7d">Últimos 7 dias</option>
+                    <option value="30d">Últimos 30 dias</option>
+                    <option value="ano">Este ano</option>
+                </select>
+            </div>
+
+        </header>
+
+
+        <!-- INDICADORES PRINCIPAIS -->
+        <section class="secao-estatisticas">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Visão geral</h2>
+                    <p>Seus principais indicadores de produtividade.</p>
+                </div>
+            </div>
+
+            <div class="grid-kpis">
+
+                <!-- TAXA DE CONCLUSÃO -->
+                <article class="kpi-card destaque">
+                    <span class="kpi-titulo">Taxa de conclusão</span>
+
+                    <strong class="kpi-valor" id="kpi-taxa">
+                        78%
+                    </strong>
+
+                    <span class="kpi-sub">
+                        +12% em relação ao período anterior
+                    </span>
+                </article>
+
+
+                <!-- TAREFAS CONCLUÍDAS -->
+                <article class="kpi-card">
+                    <span class="kpi-titulo">Tarefas concluídas</span>
+
+                    <strong class="kpi-valor" id="kpi-concluidas">
+                        24
+                    </strong>
+
+                    <span class="kpi-sub">
+                        De 31 tarefas criadas
+                    </span>
+                </article>
+
+
+                <!-- ENTREGUES NO PRAZO -->
+                <article class="kpi-card">
+                    <span class="kpi-titulo">Entregues no prazo</span>
+
+                    <strong class="kpi-valor" id="kpi-prazo">
+                        92%
+                    </strong>
+
+                    <span class="kpi-sub">
+                        Apenas 2 tarefas com atraso
+                    </span>
+                </article>
+
+
+                <!-- SEQUÊNCIA ATIVA -->
+                <article class="kpi-card">
+                    <span class="kpi-titulo">Sequência ativa</span>
+
+                    <strong class="kpi-valor" id="kpi-streak">
+                        5 dias
+                    </strong>
+
+                    <span class="kpi-sub">
+                        Recorde: 9 dias consecutivos
+                    </span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRÁFICOS -->
+        <section class="secao-estatisticas">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Desempenho</h2>
+                    <p>Visualize sua produtividade e distribuição de tarefas.</p>
+                </div>
+            </div>
+
+            <div class="grid-graficos">
+
+                <!-- GRÁFICO DE PRODUTIVIDADE -->
+                <article class="card-grafico">
+
+                    <div class="grafico-cabecalho">
+                        <div>
+                            <h3>Produtividade semanal</h3>
+                            <span class="grafico-legenda">
+                                Tarefas concluídas por dia
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas
+                            id="grafico-produtividade"
+                            role="img"
+                            aria-label="Gráfico de tarefas concluídas por dia da semana">
+                        </canvas>
+                    </div>
+
+                </article>
+
+
+                <!-- GRÁFICO DE STATUS -->
+                <article class="card-grafico">
+
+                    <div class="grafico-cabecalho">
+                        <div>
+                            <h3>Distribuição por status</h3>
+                            <span class="grafico-legenda">
+                                Visão geral das suas tarefas
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas
+                            id="grafico-status"
+                            role="img"
+                            aria-label="Gráfico de distribuição das tarefas por status">
+                        </canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL DE SAÍDA -->
+    <dialog id="modal-sair" class="modal-sair">
+
+        <div class="modal-conteudo">
+
+            <h3>Sair da conta?</h3>
+
+            <p>
+                Você precisará fazer login novamente para acessar
+                suas tarefas e seu calendário.
+            </p>
+
+            <div class="modal-botoes">
+
+                <button type="button"id="btn-cancelar"class="btn-cancelar">Cancelar</button>
+
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">
+                    Sair da conta
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="src/js/estatisticas.js" defer></script>
+
+</body>
+</html>

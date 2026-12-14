@@ -109,6 +109,14 @@ a {
     margin-top: auto;
 }
 
+.sidebar-rodape .menu-item{
+    color: var(--vermelho);
+}
+
+.sidebar-rodape .menu-item:hover{
+    background: #FDECEA;
+}
+
 
 /* =========================
    CONTEÚDO PRINCIPAL
@@ -180,6 +188,13 @@ a {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; 
+}
+
+.resumo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    border-color: #D5E5E2;
 }
 
 .resumo-card span {
@@ -191,6 +206,7 @@ a {
     font-size: 26px;
     font-weight: 700;
 }
+
 
 
 /* =========================

@@ -103,6 +103,13 @@ a {
     margin-top: auto;
 }
 
+.sidebar-rodape .menu-item{
+    color: var(--vermelho);
+}
+
+.sidebar-rodape .menu-item:hover{
+    background: #FDECEA;
+}
 
 /* =========================
    CONTEÚDO PRINCIPAL
@@ -201,9 +208,7 @@ a {
 }
 
 
-/* =========================
-   GOOGLE AGENDA
-========================= */
+/*GOOGLE AGENDA*/
 
 .google-agenda {
     width: 100%;
@@ -222,74 +227,98 @@ a {
 }
 
 
-/* =========================
-   MODAL DE SAÍDA
-========================= */
+/* MODAL DE SAÍDA*/
 
 .modal-sair {
-    width: min(430px, calc(100% - 32px));
+    width: min(420px, calc(100% - 32px));
     margin: auto;
-    padding: 28px;
+    padding: 0;
+
     border: none;
-    border-radius: 15px;
-    background: var(--card);
-    color: var(--texto);
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    background-color: var(--card);
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
 }
 
 .modal-sair::backdrop {
-    background: rgba(20, 30, 28, 0.45);
-    backdrop-filter: blur(3px);
+    background-color: rgba(0, 0, 0, 0.4);
 }
 
-.modal-conteudo h2 {
-    margin-bottom: 8px;
-    font-size: 21px;
+.modal-conteudo {
+    padding: 28px;
+}
+
+.modal-conteudo h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
 }
 
 .modal-conteudo p {
     color: var(--cinza);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
+    margin-bottom: 25px;
 }
 
 .modal-botoes {
     display: flex;
     justify-content: flex-end;
-    align-items: center;
     gap: 10px;
-    margin-top: 22px;
 }
 
 .btn-cancelar,
 .btn-confirmar-sair {
     padding: 11px 17px;
-    border: 1px solid var(--borda);
     border-radius: 8px;
-    background: white;
-    color: var(--texto);
     font-size: 13px;
     font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-cancelar {
+    color: var(--texto);
+    background-color: #F2F2F2;
+    border: none;
 }
 
 .btn-cancelar:hover {
-    background: #F5F5F5;
+    background-color: #E5E5E5;
 }
 
 .btn-confirmar-sair {
-    border: none;
-    background: var(--vermelho);
-    color: white;
+    color: #FFFFFF;
+    background-color: #D9534F;
 }
 
 .btn-confirmar-sair:hover {
-    background: #BE4541;
+    background-color: #C0392B;
 }
 
 
-/* =========================
+/* ==============================
    RESPONSIVIDADE
-========================= */
+============================== */
+
+@media (max-width: 1100px) {
+
+    .conteudo-principal {
+        padding: 30px;
+    }
+
+    .grid-kpis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/*RESPONSIVIDADE*/
 
 @media (max-width: 768px) {
 
