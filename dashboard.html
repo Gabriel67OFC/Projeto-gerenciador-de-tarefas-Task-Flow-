@@ -1,153 +1,359 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"rel="stylesheet">
     <title>Dashboard | TaskFlow</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="src/css/dashboard.css">
     <script src="src/js/dashboard.js" defer></script>
 </head>
 
 <body>
 
-    <!-- BARRA LATERAL (Padrão igual ao Calendário) -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="sidebar-logo">
             <a href="pgn-inicial.html">TaskFlow</a>
         </div>
 
-        <nav class="sidebar-menu" aria-label="Menu do dashboard">
+        <nav class="sidebar-menu" aria-label="Navegação principal">
             <a href="dashboard.html" class="menu-item ativo" aria-current="page">Dashboard</a>
+
             <a href="calendario.html" class="menu-item">Calendário</a>
-            <a href="#" class="menu-item">Minhas tarefas</a>
-            <a href="#" class="menu-item">Estatísticas</a>
-            <a href="#" class="menu-item">Configurações</a>
+
+            <a href="minhas-tarefas.html" class="menu-item">Minhas tarefas</a>
+
+            <a href="estatisticas.html" class="menu-item">Estatísticas</a>
+
+            <a href="configuracoes.html" class="menu-item">Configurações</a>
         </nav>
 
-        <button type="button" class="menu-item menu-sair" id="btn-sair">Sair</button>
+        <div class="sidebar-rodape">
+            <button type="button" class="menu-item menu-sair" id="btn-sair">Sair da conta</button>
+        </div>
+
     </aside>
 
-    <!-- ÁREA PRINCIPAL -->
+
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo-principal">
 
-        <!-- Cabeçalho -->
+        <!-- CABEÇALHO -->
         <header class="dash-topo">
+
             <div>
                 <h1>Dashboard</h1>
                 <p>Aqui está o resumo da sua rotina.</p>
             </div>
-            <button type="button" class="btn-primario">+ Nova tarefa</button>
+
+            <a href="minhas-tarefas.html" class="btn-primario">+ Nova tarefa</a>
+
         </header>
 
-        <!-- Linha 1: Cards de Resumo e Progresso -->
-        <section class="grid-superior">
 
-            <!-- Card Verde Principal -->
-            <div class="card card-destaque">
-                <h3>Informações gerais</h3>
+        <!-- RESUMO GERAL -->
+        <section class="secao-dashboard">
 
-                <div class="numeros-principais">
-                    <div>
-                        <span class="numero-grande">0</span>
-                        <span class="legenda">Tarefas no total</span>
-                    </div>
-                    <div>
-                        <span class="numero-grande">0</span>
-                        <span class="legenda">Concluídas</span>
-                    </div>
-                </div>
-
-                <div class="mini-cards">
-                    <div class="mini-card">
-                        <strong>0</strong>
-                        <span>Pendentes</span>
-                    </div>
-                    <div class="mini-card">
-                        <strong>0</strong>
-                        <span>Em andamento</span>
-                    </div>
-                    <div class="mini-card">
-                        <strong>0</strong>
-                        <span>Atrasadas</span>
-                    </div>
-                </div>
+            <div class="secao-titulo">
+                <h2>Visão geral</h2>
+                <p>Acompanhe suas atividades.</p>
             </div>
 
-            <!-- Progresso Semanal -->
-            <div class="card">
-                <h3>Progresso semanal</h3>
-                <div class="area-vazia">
-                    <p>Nenhuma tarefa registrada nesta semana.</p>
-                </div>
-            </div>
+            <div class="grid-resumo">
 
-            <!-- Progresso Mensal -->
-            <div class="card">
-                <h3>Progresso mensal</h3>
-                <div class="area-vazia">
-                    <p>Nenhuma tarefa registrada neste mês.</p>
-                </div>
+                <article class="card card-destaque">
+
+                    <span class="card-legenda">Total de tarefas</span>
+
+                    <strong class="numero-grande" id="total-tarefas">0</strong>
+
+                    <span class="card-descricao">Atividades cadastradas</span>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-legenda">Concluídas</span>
+
+                    <strong class="numero-card" id="total-concluidas">
+                        0
+                    </strong>
+
+                    <span class="card-descricao">
+                        Tarefas finalizadas
+                    </span>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-legenda">Pendentes</span>
+
+                    <strong class="numero-card" id="total-pendentes">
+                        0
+                    </strong>
+
+                    <span class="card-descricao">
+                        Aguardando início
+                    </span>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-legenda">Atrasadas</span>
+
+                    <strong class="numero-card numero-atrasado" id="total-atrasadas">
+                        0
+                    </strong>
+
+                    <span class="card-descricao">
+                        Precisam de atenção
+                    </span>
+
+                </article>
+
             </div>
 
         </section>
 
-        <!-- Linha 2: Metas e Tarefas em Andamento -->
-        <section class="grid-inferior">
 
-            <!-- Metas do Mês -->
-            <div class="card">
-                <h3>Metas do mês</h3>
-                <form class="form-meta">
-                    <input type="text" placeholder="Nova meta..." aria-label="Nova meta">
-                    <button type="submit" class="btn-primario">Adicionar</button>
-                </form>
-                <div class="area-vazia">
-                    <p>Você ainda não adicionou metas para este mês.</p>
-                </div>
+        <!-- PRODUTIVIDADE -->
+        <section class="secao-dashboard">
+
+            <div class="secao-titulo">
+                <h2>Produtividade</h2>
+                <p>Visualize seu desempenho ao longo do tempo.</p>
             </div>
 
-            <!-- Tarefas em Andamento -->
-            <div class="card">
-                <div class="card-cabecalho">
-                    <h3>Tarefas em andamento</h3>
-                    <a href="#" class="link-ver-todas">Ver todas</a>
-                </div>
-                <div class="area-vazia">
-                    <p>Nenhuma tarefa em andamento no momento.</p>
-                </div>
+            <div class="grid-progresso">
+
+                <!-- PROGRESSO SEMANAL -->
+                <article class="card progresso-card">
+
+                    <div class="card-cabecalho">
+                        <div>
+                            <h3>Progresso semanal</h3>
+                            <p>Tarefas concluídas nesta semana.</p>
+                        </div>
+
+                        <span class="periodo-tag">Esta semana</span>
+                    </div>
+
+                    <div class="progresso-info">
+                        <strong id="progresso-semanal">0%</strong>
+                        <span id="tarefas-semana">0 de 0 tarefas</span>
+                    </div>
+
+                    <div class="barra-progresso">
+                        <div class="barra-preenchida" id="barra-semanal"></div>
+                    </div>
+
+                    <div class="dias-semana">
+
+                        <span>Seg</span>
+                        <span>Ter</span>
+                        <span>Qua</span>
+                        <span>Qui</span>
+                        <span>Sex</span>
+                        <span>Sáb</span>
+                        <span>Dom</span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROGRESSO MENSAL -->
+                <article class="card progresso-card">
+
+                    <div class="card-cabecalho">
+                        <div>
+                            <h3>Progresso mensal</h3>
+                            <p>Seu desempenho neste mês.</p>
+                        </div>
+
+                        <span class="periodo-tag">Este mês</span>
+                    </div>
+
+                    <div class="progresso-mensal">
+
+                        <div class="grafico-circular" id="grafico-mensal"
+                            role="img" aria-label="Progresso mensal de 0%">
+                            <div class="grafico-centro">
+                                <strong id="progresso-mensal">0%</strong>
+                                <span>Concluído</span>
+                            </div>
+                        </div>
+
+                        <div class="mensal-legenda">
+
+                            <div>
+                                <span class="legenda-ponto ponto-concluido"></span>
+                                <span>Concluídas</span>
+                            </div>
+
+                            <div>
+                                <span class="legenda-ponto ponto-pendente"></span>
+                                <span>Pendentes</span>
+                            </div>
+
+                            <div>
+                                <span class="legenda-ponto ponto-andamento"></span>
+                                <span>Em andamento</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
             </div>
+
+        </section>
+
+
+        <!-- METAS E TAREFAS -->
+        <section class="secao-dashboard">
+
+            <div class="secao-titulo">
+                <h2>Sua rotina</h2>
+                <p>Organize seus objetivos e atividades.</p>
+            </div>
+
+            <div class="grid-inferior">
+
+                <!-- METAS -->
+                <article class="card metas-card">
+
+                    <div class="card-cabecalho">
+                        <div>
+                            <h3>Metas do mês</h3>
+                            <p>Acompanhe seus objetivos.</p>
+                        </div>
+                    </div>
+
+                    <form class="form-meta" id="form-meta">
+
+                        <label for="input-meta" class="sr-only">
+                            Nova meta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="input-meta"
+                            placeholder="Digite uma nova meta..."
+                            maxlength="100"
+                        >
+
+                        <button type="submit" class="btn-primario">
+                            Adicionar
+                        </button>
+
+                    </form>
+
+                    <div class="lista-metas" id="lista-metas">
+
+                        <div class="area-vazia" id="metas-vazias">
+                            <p>Você ainda não adicionou metas para este mês.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TAREFAS EM ANDAMENTO -->
+                <article class="card atividades-card">
+
+                    <div class="card-cabecalho">
+
+                        <div>
+                            <h3>Tarefas em andamento</h3>
+                            <p>Atividades que precisam da sua atenção.</p>
+                        </div>
+
+                        <a href="minhas-tarefas.html" class="link-ver-todas">
+                            Ver todas
+                        </a>
+
+                    </div>
+
+                    <div class="lista-atividades" id="lista-andamento">
+
+                        <div class="area-vazia" id="tarefas-vazias">
+                            <p>Nenhuma tarefa em andamento no momento.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRÓXIMAS TAREFAS -->
+        <section class="secao-dashboard">
+
+            <div class="secao-titulo">
+                <h2>Próximos prazos</h2>
+                <p>Fique atento às atividades que estão chegando.</p>
+            </div>
+
+            <article class="card prazos-card">
+
+                <div class="lista-prazos" id="lista-prazos">
+
+                    <div class="area-vazia" id="prazos-vazios">
+                        <p>Nenhuma tarefa com prazo próximo.</p>
+                    </div>
+
+                </div>
+
+            </article>
 
         </section>
 
     </main>
 
-    <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
+
+    <!-- MODAL DE SAÍDA -->
     <dialog id="modal-sair" class="modal-sair">
+
         <div class="modal-conteudo">
-            <h3>Sair da conta?</h3>
-            <p>Você precisará fazer login novamente para acessar suas tarefas e seu calendário.</p>
+
+            <h2>Sair da conta?</h2>
+
+            <p>
+                Você precisará fazer login novamente para acessar
+                suas tarefas e seu calendário.
+            </p>
+
             <div class="modal-botoes">
-                <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
-                <a href="pgn-inicial.html" class="btn-confirmar-sair">Sair da conta</a>
+
+                <button type="button" id="btn-cancelar" class="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">
+                    Sair da conta
+                </a>
+
             </div>
+
         </div>
+
     </dialog>
 
-    <script>
-        const modalSair = document.getElementById('modal-sair');
-        const btnSair = document.getElementById('btn-sair');
-        const btnCancelar = document.getElementById('btn-cancelar');
-
-        btnSair.addEventListener('click', () => modalSair.showModal());
-        btnCancelar.addEventListener('click', () => modalSair.close());
-    </script>
-
-    <body>
-
+</body>
 </html>

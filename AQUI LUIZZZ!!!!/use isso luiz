@@ -1,0 +1,22 @@
+<dialog id="modal-sair" class="modal-sair">
+        <div class="modal-conteudo">
+            <h3>Sair da conta?</h3>
+            <p>Você precisará fazer login novamente para acessar suas tarefas e seu calendário.</p>
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">Sair da conta</a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        const modalSair = document.getElementById('modal-sair');
+        const btnSair = document.getElementById('btn-sair');
+        const btnCancelar = document.getElementById('btn-cancelar');
+
+        btnSair.addEventListener('click', () => modalSair.showModal());
+        btnCancelar.addEventListener('click', () => modalSair.close());
+    </script>
+
+
+Este codigo e o codigo de botao sair do js!!!!

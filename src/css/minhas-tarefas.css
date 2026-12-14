@@ -1,0 +1,626 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+:root {
+    --bg: #F9F9FF;
+    --card: #FFFFFF;
+    --borda: #EAEAEA;
+    --texto: #222222;
+    --cinza: #777777;
+    --verde: #006A61;
+    --verde-escuro: #00534C;
+    --verde-claro: #E8F3F1;
+    --vermelho: #D9534F;
+    --amarelo: #D99B25;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--texto);
+    font-family: "Space Grotesk", sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: var(--card);
+    border-right: 1px solid var(--borda);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    padding: 0 12px;
+    margin-bottom: 45px;
+}
+
+.sidebar-logo a {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #F4F6F5;
+    color: var(--verde);
+}
+
+.menu-item.ativo {
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.sidebar-rodape {
+    margin-top: auto;
+}
+
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+
+.conteudo-principal {
+    margin-left: 250px;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.tarefas-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.tarefas-topo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.tarefas-topo p {
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+.btn-primeiro {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: var(--verde);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-primeiro:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   RESUMO DAS TAREFAS
+========================= */
+
+.resumo-tarefas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.resumo-card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumo-card span {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.resumo-card strong {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   FILTROS E BUSCA
+========================= */
+
+.controles-tarefas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filtro-btn {
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cinza);
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.filtro-btn:hover {
+    background: #F0F3F2;
+    color: var(--verde);
+}
+
+.filtro-btn.ativo {
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.campo-busca {
+    width: 240px;
+    padding: 11px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    outline: none;
+    background: var(--card);
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.campo-busca:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(0, 106, 97, 0.08);
+}
+
+.campo-busca::placeholder {
+    color: #AAAAAA;
+}
+
+
+/* =========================
+   LISTA DE TAREFAS
+========================= */
+
+.janela-lista {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 8px 22px;
+}
+
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+}
+
+.tarefa-item {
+    padding: 22px 5px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.tarefa-item:last-child {
+    border-bottom: none;
+}
+
+.tarefa-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.tarefa-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.tarefa-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--verde);
+    cursor: pointer;
+}
+
+.tarefa-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.tarefa-item.concluida .tarefa-titulo {
+    color: #999999;
+    text-decoration: line-through;
+}
+
+.tarefa-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 29px;
+}
+
+.badge,
+.tarefa-categoria,
+.tarefa-prioridade {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-andamento {
+    background: #EAF1FF;
+    color: #4169A8;
+}
+
+.badge-pendente {
+    background: #FFF4DE;
+    color: #B27A18;
+}
+
+.badge-concluida {
+    background: #E7F5EC;
+    color: #368451;
+}
+
+.tarefa-categoria {
+    background: #F2F2F2;
+    color: #666666;
+}
+
+.prioridade-alta {
+    background: #FCEBEA;
+    color: #C64C47;
+}
+
+.prioridade-media {
+    background: #FFF4DE;
+    color: #B27A18;
+}
+
+.prioridade-baixa {
+    background: #EAF1FF;
+    color: #4169A8;
+}
+
+.tarefa-data {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+
+/* =========================
+   LISTA VAZIA
+========================= */
+
+.lista-vazia {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.lista-vazia h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.lista-vazia p {
+    font-size: 13px;
+    color: var(--cinza);
+}
+
+
+/* =========================
+   MODAIS
+========================= */
+
+.modal-box,
+.modal-sair {
+    width: min(480px, calc(100% - 32px));
+    margin: auto;
+    border: none;
+    border-radius: 15px;
+    padding: 28px;
+    background: var(--card);
+    color: var(--texto);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+}
+
+.modal-box::backdrop,
+.modal-sair::backdrop {
+    background: rgba(20, 30, 28, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.modal-conteudo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.modal-topo h2,
+.modal-conteudo h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.modal-topo p,
+.modal-conteudo p {
+    color: var(--cinza);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.btn-fechar {
+    border: none;
+    background: transparent;
+    color: var(--cinza);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.modal-conteudo-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-conteudo-form input,
+.modal-conteudo-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.modal-conteudo-form input:focus,
+.modal-conteudo-form select:focus {
+    border-color: var(--verde);
+}
+
+.form-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-cancelar,
+.btn-confirmar-sair {
+    padding: 11px 17px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: white;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-cancelar:hover {
+    background: #F5F5F5;
+}
+
+.btn-confirmar-sair {
+    border: none;
+    background: var(--vermelho);
+    color: white;
+}
+
+.btn-confirmar-sair:hover {
+    background: #BE4541;
+}
+
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .resumo-tarefas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .controles-tarefas {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .campo-busca {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .conteudo-principal {
+        margin-left: 190px;
+        padding: 25px 20px;
+    }
+
+    .tarefas-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .sidebar-logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-rodape {
+        margin-top: 10px;
+    }
+
+    .conteudo-principal {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .resumo-tarefas {
+        gap: 10px;
+    }
+
+    .resumo-card {
+        padding: 14px;
+    }
+
+    .resumo-card strong {
+        font-size: 22px;
+    }
+
+    .tarefas-topo h1 {
+        font-size: 24px;
+    }
+
+    .form-linha {
+        grid-template-columns: 1fr;
+    }
+
+    .janela-lista {
+        padding: 5px 14px;
+    }
+
+    .tarefa-meta {
+        padding-left: 29px;
+    }
+
+}

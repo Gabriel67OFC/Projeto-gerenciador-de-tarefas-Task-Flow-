@@ -1,76 +1,148 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="src/css/calendario.css">
-
-
     <title>Calendário | TaskFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="src/css/calendario.css">
+    <script src="src/js/calendario.js" defer></script>
 </head>
 
 <body>
-    <aside class="sidebar" id="sidebar">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
         <div class="sidebar-logo">
-            <a>TaskFlow</a>
+            <a href="pgn-inicial.html">TaskFlow</a>
         </div>
 
-        <nav class="sidebar-menu" aria-label="Menu do dashboard">
-            <a href="dashboard.html" class="menu-item">Dashboard</a>
-            <a href="#" class="menu-item" aria-current="page">Calendário</a>
-            <a href="#" class="menu-item" data-em-breve>Minhas tarefas</a>
-            <a href="#" class="menu-item" data-em-breve>Estatísticas</a>
-            <a href="#" class="menu-item" data-em-breve>Configurações</a>
+        <nav class="sidebar-menu" aria-label="Navegação principal">
+
+            <a href="dashboard.html" class="menu-item">
+                Dashboard
+            </a>
+
+            <a href="calendario.html" class="menu-item ativo"
+                aria-current="page">
+                Calendário
+            </a>
+
+            <a href="minhas-tarefas.html" class="menu-item">
+                Minhas tarefas
+            </a>
+
+            <a href="#" class="menu-item" data-em-breve>
+                Estatísticas
+            </a>
+
+            <a href="#" class="menu-item" data-em-breve>
+                Configurações
+            </a>
+
         </nav>
 
-        <button type="button" class="menu-item menu-sair" id="btn-sair">Sair</button>
+        <div class="sidebar-rodape">
+
+            <button type="button" class="menu-item menu-sair" id="btn-sair">
+                Sair da conta
+            </button>
+
+        </div>
+
     </aside>
 
-    
-   <dialog id="modal-sair" class="modal-sair">
-        <div class="modal-conteudo">
-            <h3>Sair da conta?</h3>
-            <p>Você precisará fazer login novamente para acessar suas tarefas e seu calendário.</p>
-            <div class="modal-botoes">
-                <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
-                <a href="pgn-inicial.html" class="btn-confirmar-sair">Sair da conta</a>
-            </div>
-        </div>
-    </dialog>
 
-    <script>
-        const modalSair = document.getElementById('modal-sair');
-        const btnSair = document.getElementById('btn-sair');
-        const btnCancelar = document.getElementById('btn-cancelar');
-
-        btnSair.addEventListener('click', () => modalSair.showModal());
-        btnCancelar.addEventListener('click', () => modalSair.close());
-    </script>
-
-
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo-principal">
-        <section class="janela-calendario">
-            <div class="cal-topo">
+
+        <!-- CABEÇALHO -->
+        <header class="cal-topo">
+
+            <div>
+                <h1>Calendário</h1>
+
+                <p>
+                    Organize seus compromissos e acompanhe seus prazos.
+                </p>
+            </div>
+
+            <a href="minhas-tarefas.html" class="btn-primario">
+                + Nova tarefa
+            </a>
+
+        </header>
+
+
+        <!-- ÁREA DO CALENDÁRIO -->
+        <section class="secao-calendario">
+
+            <div class="cal-cabecalho">
+
                 <div>
-                    <h2>Calendário</h2>
-                    <p>Organize seus compromissos e acompanhe seus prazos.</p>
+                    <h2>Minha agenda</h2>
+
+                    <p>
+                        Visualize seus compromissos e atividades.
+                    </p>
                 </div>
 
-                <button type="button">+ Nova tarefa</button>
+                <span class="cal-identificacao">
+                    Google Agenda
+                </span>
+
             </div>
 
+
+            <!-- GOOGLE AGENDA -->
             <div class="google-agenda">
+
                 <iframe
                     src="https://calendar.google.com/calendar/embed?src=e10ad1e283021596197f3ce8765e2e182b69670e07baa167ddb6fea0d1142ad6%40group.calendar.google.com&ctz=America%2FSao_Paulo"
-                    style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>"
+                    title="Calendário do TaskFlow integrado ao Google Agenda"
+                    frameborder="0"
+                    scrolling="no"
+                    loading="lazy">
                 </iframe>
+
             </div>
+
         </section>
+
     </main>
 
-</body>
 
+    <!-- MODAL DE SAÍDA -->
+    <dialog id="modal-sair" class="modal-sair">
+
+        <div class="modal-conteudo">
+
+            <h2>Sair da conta?</h2>
+
+            <p>
+                Você precisará fazer login novamente para acessar
+                suas tarefas e seu calendário.
+            </p>
+
+            <div class="modal-botoes">
+
+                <button type="button" id="btn-cancelar" class="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">
+                    Sair da conta
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</body>
 </html>

@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas tarefas | TaskFlow</title>
+    <link rel="stylesheet" href="src/css/minhas-tarefas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="pgn-inicial.html">TaskFlow</a>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Navegação principal">
+
+            <a href="dashboard.html" class="menu-item">
+                Dashboard
+            </a>
+
+            <a href="calendario.html" class="menu-item">
+                Calendário
+            </a>
+
+            <a href="minhas-tarefas.html" class="menu-item ativo" aria-current="page">
+                Minhas tarefas
+            </a>
+
+            <a href="estatisticas.html" class="menu-item">
+                Estatísticas
+            </a>
+
+            <a href="configuracoes.html" class="menu-item">
+                Configurações
+            </a>
+
+        </nav>
+
+        <div class="sidebar-rodape">
+            <button type="button" class="menu-item menu-sair" id="btn-sair">
+                Sair da conta
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- CABEÇALHO -->
+        <header class="tarefas-topo">
+
+            <div>
+                <h1>Minhas tarefas</h1>
+
+                <p>
+                    Organize suas atividades e acompanhe seu progresso.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="btn-primeiro"
+                id="btn-abrir-nova-tarefa">
+
+                + Nova tarefa
+
+            </button>
+
+        </header>
+
+
+        <!-- RESUMO DAS TAREFAS -->
+        <section class="resumo-tarefas" aria-label="Resumo das tarefas">
+
+            <article class="resumo-card">
+                <span>Total de tarefas</span>
+                <strong id="total-tarefas">02</strong>
+            </article>
+
+            <article class="resumo-card">
+                <span>Pendentes</span>
+                <strong id="total-pendentes">00</strong>
+            </article>
+
+            <article class="resumo-card">
+                <span>Em andamento</span>
+                <strong id="total-andamento">01</strong>
+            </article>
+
+            <article class="resumo-card">
+                <span>Concluídas</span>
+                <strong id="total-concluidas">01</strong>
+            </article>
+
+        </section>
+
+
+        <!-- CONTROLES E FILTROS -->
+        <section class="controles-tarefas">
+
+            <div class="filtros" aria-label="Filtrar tarefas">
+
+                <button type="button" class="filtro-btn ativo"
+                    data-filtro="todas" aria-pressed="true">
+                    Todas
+                </button>
+
+                <button type="button" class="filtro-btn"
+                    data-filtro="pendente" aria-pressed="false">
+                    Pendentes
+                </button>
+
+                <button type="button" class="filtro-btn"
+                    data-filtro="andamento" aria-pressed="false">
+                    Em andamento
+                </button>
+
+                <button type="button" class="filtro-btn"
+                    data-filtro="concluida" aria-pressed="false">
+                    Concluídas
+                </button>
+
+            </div>
+
+            <div class="busca-tarefas">
+
+                <label for="campo-busca" class="sr-only">
+                    Buscar tarefa
+                </label>
+
+                <input
+                    type="search"
+                    id="campo-busca"
+                    class="campo-busca"
+                    placeholder="Buscar tarefa..."
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- LISTA DE TAREFAS -->
+        <section class="janela-lista">
+
+            <div class="lista-tarefas" id="lista-tarefas">
+
+                <!-- TAREFA 1 -->
+                <article class="tarefa-item" data-status="andamento">
+
+                    <div class="tarefa-principal">
+
+                        <label class="tarefa-check">
+
+                            <input type="checkbox">
+
+                            <span class="tarefa-titulo">
+                                Finalizar apresentação do TaskFlow
+                            </span>
+
+                        </label>
+
+                        <div class="tarefa-meta">
+
+                            <span class="badge badge-andamento">
+                                Em andamento
+                            </span>
+
+                            <span class="tarefa-categoria">
+                                Trabalho
+                            </span>
+
+                            <span class="tarefa-prioridade prioridade-alta">
+                                Alta prioridade
+                            </span>
+
+                            <span class="tarefa-data">
+                                Hoje, 18:00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TAREFA 2 -->
+                <article class="tarefa-item concluida" data-status="concluida">
+
+                    <div class="tarefa-principal">
+
+                        <label class="tarefa-check">
+
+                            <input type="checkbox" checked>
+
+                            <span class="tarefa-titulo">
+                                Padronizar o menu lateral do projeto
+                            </span>
+
+                        </label>
+
+                        <div class="tarefa-meta">
+
+                            <span class="badge badge-concluida">
+                                Concluída
+                            </span>
+
+                            <span class="tarefa-categoria">
+                                Estudos
+                            </span>
+
+                            <span class="tarefa-prioridade prioridade-media">
+                                Média prioridade
+                            </span>
+
+                            <span class="tarefa-data">
+                                Concluída
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- MENSAGEM PARA LISTA VAZIA -->
+            <div class="lista-vazia" id="lista-vazia" hidden>
+
+                <h3>Nenhuma tarefa encontrada</h3>
+
+                <p>
+                    Experimente alterar os filtros ou adicionar uma nova tarefa.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL: NOVA TAREFA -->
+    <dialog id="modal-tarefa" class="modal-box">
+
+        <form id="form-nova-tarefa" class="modal-conteudo-form">
+
+            <div class="modal-topo">
+
+                <div>
+                    <h2>Nova tarefa</h2>
+                    <p>Adicione uma atividade à sua rotina.</p>
+                </div>
+
+                <button type="button" id="btn-fechar-tarefa"
+                    class="btn-fechar" aria-label="Fechar modal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- TÍTULO -->
+            <label for="input-titulo">
+                Título da tarefa
+
+                <input
+                    type="text"
+                    id="input-titulo"
+                    placeholder="Ex: Estudar JavaScript"
+                    maxlength="100"
+                    required
+                >
+            </label>
+
+
+            <!-- CATEGORIA -->
+            <label for="input-categoria">
+                Categoria
+
+                <select id="input-categoria" required>
+
+                    <option value="" disabled selected>
+                        Selecione uma categoria
+                    </option>
+
+                    <option value="estudos">Estudos</option>
+                    <option value="trabalho">Trabalho</option>
+                    <option value="pessoal">Vida pessoal</option>
+
+                </select>
+            </label>
+
+
+            <!-- PRAZO E PRIORIDADE -->
+            <div class="form-linha">
+
+                <label for="input-prazo">
+                    Prazo
+
+                    <input
+                        type="datetime-local"
+                        id="input-prazo"
+                        required
+                    >
+                </label>
+
+                <label for="input-prioridade">
+                    Prioridade
+
+                    <select id="input-prioridade">
+
+                        <option value="baixa">Baixa</option>
+                        <option value="media" selected>Média</option>
+                        <option value="alta">Alta</option>
+
+                    </select>
+                </label>
+
+            </div>
+
+
+            <!-- STATUS -->
+            <label for="input-status">
+                Status inicial
+
+                <select id="input-status">
+
+                    <option value="pendente">Pendente</option>
+                    <option value="andamento">Em andamento</option>
+
+                </select>
+            </label>
+
+
+            <!-- BOTÕES -->
+            <div class="modal-botoes">
+
+                <button type="button" id="btn-cancelar-tarefa"
+                    class="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primeiro">
+                    Criar tarefa
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL: CONFIRMAÇÃO DE SAÍDA -->
+    <dialog id="modal-sair" class="modal-sair">
+
+        <div class="modal-conteudo">
+
+            <h2>Sair da conta?</h2>
+
+            <p>
+                Você precisará fazer login novamente para acessar
+                suas tarefas e seu calendário.
+            </p>
+
+            <div class="modal-botoes">
+
+                <button type="button" id="btn-cancelar"
+                    class="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">
+                    Sair da conta
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/minhas-tarefas.js" defer></script>
+
+</body>
+</html>
