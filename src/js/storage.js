@@ -33,6 +33,12 @@ function redirecionar(elementoAviso, mensagem, destino) {
         if (pontinhos === 3){
             clearInterval(intervalo)
             window.location.href = destino
+            elementoAviso.textContent = ""
         }
     }, 500 )
+}
+
+function avisoTela (elementoAviso, mensagem, cor){
+    elementoAviso.textContent = mensagem
+    elementoAviso.style.color = cor
 }
