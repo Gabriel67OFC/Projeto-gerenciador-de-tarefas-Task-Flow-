@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações | TaskFlow</title>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="#">TeskFlow</a>
+        </div>
+    
+
+        <nav class="sidebar-menu" aria-label="Menu do dashboard">
+            <a href="dashboard.html" class="menu-item">Dashboard</a>
+            <a href="calendario.html" class="menu-item">Calendário</a>
+            <a href="minhas-tarefas.html" class="menu-item">Minhas tarefas</a>
+            <a href="estatisticas.html" class="menu-item">Estatísticas</a>
+            <a href="configuracao-dashboard.html" class="menu-item ativo" aria-current="page">Configurações</a>
+        </nav>
+
+        <div class="sidebar-rodape">
+            <button type="button" class="menu-item menu-sair" id="btn-sair">Sair da conta</button>
+        </div>
+    </aside>    
+
+
+    <main class="conteudo-principal">
+        <header class="config-topo">
+            <div>
+                <h1>Configurações</h1>
+                <p>Gerencie seus dados pessoais e preferências do TaskFlow</p>
+            </div>
+        </header>
+
+        <div class="config-container">
+            <section class="card">
+                <div class="card-cabecalho">
+                    <div>
+                        <h3>Perfil da conta</h3>
+                        <p>Informações básicas exibidas no seu painel.</p>
+                    </div>
+                </div>
+
+                <form id="form-perfil" class="form-config">
+                    <div class="perfil-avatar-linha">
+                        <div class="avatar">TF</div>
+                        <div>
+                            <strong>Usuário TaskFlow</strong>
+                            <span>Plano Gratuito</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-campos">
+                        <label>
+                            Nome completo
+                            <input type="text" value="Usuário TaskFlow" required>
+                        </label>
+
+                        <label>
+                            Nome completo
+                            <input type="email" value="usuario@taskflow.com" required>
+                        </label>
+                    </div>
+
+                    <div class="form-acoes">
+                        <button type="submit" class="btn-primario">Salvar alterações</button>
+                            
+
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+
+</body>
+
+</html>

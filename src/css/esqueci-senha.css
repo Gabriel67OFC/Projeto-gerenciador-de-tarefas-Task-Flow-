@@ -1,0 +1,150 @@
+/* VARIÁVEIS E CONFIGURAÇÕES GERAIS */
+:root {
+    --bg: #F9F9FF;
+    --card: #FFFFFF;
+    --borda: #EAEAEA;
+    --texto: #222222;
+    --cinza: #777777;
+    --verde: #006A61;
+    --verde-escuro: #00534C;
+    --verde-claro: #E8F3F1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* CONTAINER CENTRAL */
+.container-principal {
+    width: 100%;
+    max-width: 430px;
+}
+
+.card-container {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* LOGO */
+.logo-container {
+    margin-bottom: 24px;
+}
+
+.logo-container a {
+    color: var(--verde);
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* TEXTOS */
+#solicitar-email h1 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* FORMULÁRIO */
+.form-class {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-class label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.form-class input {
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-class input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(0, 106, 97, 0.08);
+}
+
+/* BOTÃO RECEBER CÓDIGO */
+.btn-receber-codigo {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: var(--verde);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-receber-codigo:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+/* MENSAGEM DE FEEDBACK (Para o JS do seu amigo) */
+#mensagem-envio {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* RODAPÉ VOLTAR */
+.rodape-voltar {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+}
+
+.rodape-voltar a {
+    color: var(--cinza);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.rodape-voltar a:hover {
+    color: var(--verde);
+}
+

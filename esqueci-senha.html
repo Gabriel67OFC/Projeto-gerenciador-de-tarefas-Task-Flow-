@@ -1,25 +1,47 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/css/esqueci-senha.css">
     <title>Recuperar senha| TaskFlow</title>
 </head>
+
 <body>
 
     <main class="container-principal">
-        <div class="container-principal">
+        <div class="card-container">
             <div class="logo-container">
-                <a href="#">TaskFlow</a>
+                <a href="pgn-inicial.html">TaskFlow</a>
             </div>
 
-
             <!-- PASSO 1: SOLICITAR E-MAIL -->
+            <div id="solicitar-email">
+                <h1>Esqueceu sua senha?</h1>
+                <p class="subtitulo">Digite o e-mail que você usou na hora de se cadastrar no TaskFlow para receber o
+                    código de recuperação!</p>
 
+                <form id="form-recuperar" class="form-class">
+                    <label>
+                        E-mail cadastrado
+                        <input type="email" id="recuperar-email" placeholder="seuemail@exemplo.com" required>
+                    </label>
+
+                    <button type="submit" class="btn-receber-codigo">Receber código</button>
+                </form>
+
+                <!-- Espaço reservado para o JS do seu amigo mostrar o aviso de envio -->
+                <p id="mensagem-envio" style="display: none;"></p>
+            </div>
+
+            <!-- Link de saída para não prender o usuário na tela -->
+            <div class="rodape-voltar">
+                <a href="login.html"> Voltar para o login</a>
+            </div>
         </div>
     </main>
 
-
-    
 </body>
+
 </html>
