@@ -395,3 +395,96 @@ body {
     color: white;
     background-color: var(--vermelho);
 }
+
+/*RESPONSIVIDADE*/
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .sidebar-logo {
+        margin-bottom: 0;
+        padding-left: 0;
+    }
+
+    .sidebar-menu {
+        order: 3;
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .menu-item {
+        width: auto;
+        white-space: nowrap;
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+
+    .sidebar-rodape {
+        margin-top: 0;
+    }
+
+    .conteudo-principal {
+        margin-left: 0;
+        padding: 24px 16px;
+    }
+
+    .config-topo {
+        margin-bottom: 24px;
+    }
+
+    .config-topo h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .grid-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .form-acoes {
+        justify-content: stretch;
+    }
+
+    .btn-primario {
+        width: 100%;
+    }
+
+    .card-perigo .card-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .btn-perigo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .modal-botoes {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancelar,
+    .btn-confirmar-sair {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1,7 +1,5 @@
 
-/* =========================
-   CONFIGURAÇÕES GERAIS
-========================= */
+/*CONFIGURAÇÕES GERAIS*/
 
 :root {
     --bg: #F9F9FF;
@@ -45,9 +43,7 @@ a {
 }
 
 
-/* =========================
-   SIDEBAR
-========================= */
+/*SIDEBAR */
 
 .sidebar {
     position: fixed;
@@ -118,9 +114,7 @@ a {
 }
 
 
-/* =========================
-   CONTEÚDO PRINCIPAL
-========================= */
+/*CONTEÚDO PRINCIPAL*/
 
 .conteudo-principal {
     margin-left: 250px;
@@ -129,9 +123,7 @@ a {
 }
 
 
-/* =========================
-   CABEÇALHO
-========================= */
+/* CABEÇALHO*/
 
 .tarefas-topo {
     display: flex;
@@ -169,9 +161,7 @@ a {
 }
 
 
-/* =========================
-   RESUMO DAS TAREFAS
-========================= */
+/*RESUMO DAS TAREFAS*/
 
 .resumo-tarefas {
     display: grid;
@@ -209,9 +199,7 @@ a {
 
 
 
-/* =========================
-   FILTROS E BUSCA
-========================= */
+/* FILTROS E BUSCA*/
 
 .controles-tarefas {
     display: flex;
@@ -270,9 +258,7 @@ a {
 }
 
 
-/* =========================
-   LISTA DE TAREFAS
-========================= */
+/*LISTA DE TAREFAS*/
 
 .janela-lista {
     background: var(--card);
@@ -386,9 +372,7 @@ a {
 }
 
 
-/* =========================
-   LISTA VAZIA
-========================= */
+/*LISTA VAZIA*/
 
 .lista-vazia {
     padding: 55px 20px;
@@ -406,9 +390,7 @@ a {
 }
 
 
-/* =========================
-   MODAIS
-========================= */
+/*MODAIS*/
 
 .modal-box,
 .modal-sair {
@@ -527,9 +509,7 @@ a {
 }
 
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
+/*ACESSIBILIDADE*/
 
 .sr-only {
     position: absolute;
@@ -544,99 +524,110 @@ a {
 }
 
 
-/* =========================
-   RESPONSIVIDADE
-========================= */
+/*RESPONSIVIDADE*/
 
-@media (max-width: 1100px) {
 
+@media (max-width: 1024px) {
     .resumo-tarefas {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .controles-tarefas {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .campo-busca {
-        width: 100%;
-    }
-
 }
 
 @media (max-width: 768px) {
-
     .sidebar {
-        width: 190px;
-        padding: 25px 12px;
-    }
-
-    .conteudo-principal {
-        margin-left: 190px;
-        padding: 25px 20px;
-    }
-
-    .tarefas-topo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    .sidebar {
-        position: relative;
+        position: static;
         width: 100%;
         height: auto;
-        padding: 15px;
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .sidebar-logo {
-        margin-bottom: 15px;
+        margin-bottom: 0;
+        padding-left: 0;
     }
 
     .sidebar-menu {
+        order: 3;
+        width: 100%;
         flex-direction: row;
-        flex-wrap: wrap;
+        overflow-x: auto; 
+        padding-bottom: 4px;
+    }
+
+    .menu-item {
+        width: auto;
+        white-space: nowrap;
+        padding: 9px 13px;
+        font-size: 13px;
     }
 
     .sidebar-rodape {
-        margin-top: 10px;
+        margin-top: 0;
     }
 
     .conteudo-principal {
         margin-left: 0;
-        padding: 22px 15px;
+        padding: 24px 16px;
     }
 
-    .resumo-tarefas {
-        gap: 10px;
-    }
-
-    .resumo-card {
-        padding: 14px;
-    }
-
-    .resumo-card strong {
-        font-size: 22px;
+    /* 3. Cabeçalho da página */
+    .tarefas-topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
     }
 
     .tarefas-topo h1 {
         font-size: 24px;
     }
 
+    .btn-primeiro {
+        width: 100%;
+    }
+
+    .controles-tarefas {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .campo-busca {
+        width: 100%;
+    }
+
+    .janela-lista {
+        padding: 4px 16px;
+    }
+
+    .tarefa-meta {
+        padding-left: 0;
+    }
+
     .form-linha {
         grid-template-columns: 1fr;
     }
 
-    .janela-lista {
-        padding: 5px 14px;
+    .modal-botoes {
+        flex-direction: column-reverse;
     }
 
-    .tarefa-meta {
-        padding-left: 29px;
+    .btn-cancelar,
+    .btn-confirmar-sair,
+    .modal-botoes .btn-primeiro {
+        width: 100%;
+        text-align: center;
     }
+}
 
+@media (max-width: 480px) {
+    .resumo-tarefas {
+        grid-template-columns: 1fr; 
+    }
 }

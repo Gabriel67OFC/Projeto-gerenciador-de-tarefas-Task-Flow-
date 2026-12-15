@@ -274,9 +274,7 @@ a {
 }
 
 
-/* =========================
-   PROGRESSO
-========================= */
+/*PROGRESSO*/
 
 .grid-progresso {
     display: grid;
@@ -344,9 +342,7 @@ a {
 }
 
 
-/* =========================
-   PROGRESSO MENSAL
-========================= */
+/*PROGRESSO MENSAL*/
 
 .progresso-mensal {
     display: flex;
@@ -432,9 +428,7 @@ a {
 }
 
 
-/* =========================
-   METAS E ATIVIDADES
-========================= */
+/*METAS E ATIVIDADES*/
 
 .grid-inferior {
     display: grid;
@@ -485,9 +479,7 @@ a {
 }
 
 
-/* =========================
-   LISTAS
-========================= */
+/*LISTAS*/
 
 .lista-metas,.lista-atividades,.lista-prazos {
     display: flex;
@@ -506,9 +498,7 @@ a {
 }
 
 
-/* =========================
-   PRÓXIMOS PRAZOS
-========================= */
+/*PRÓXIMOS PRAZOS*/
 
 .prazos-card {
     padding: 8px 22px;
@@ -519,9 +509,7 @@ a {
 }
 
 
-/* =========================
-   MODAL DE SAÍDA
-========================= */
+/*MODAL DE SAÍDA*/
 
 .modal-sair {
     width: min(430px, calc(100% - 32px));
@@ -584,9 +572,7 @@ a {
 }
 
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
+/*ACESSIBILIDADE*/
 
 .sr-only {
     position: absolute;
@@ -602,10 +588,9 @@ a {
 
 
 
-/*RESPONSIVIDADE */
+/*RESPONSIVIDADE*/
 
 @media (max-width: 1100px) {
-
     .grid-resumo {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -614,71 +599,70 @@ a {
     .grid-inferior {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media (max-width: 768px) {
 
     .sidebar {
-        width: 190px;
-        padding: 25px 12px;
-    }
-
-    .conteudo-principal {
-        margin-left: 190px;
-        padding: 25px 20px;
-    }
-
-    .progresso-mensal {
-        gap: 25px;
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    .sidebar {
-        position: relative;
+        position: static;
         width: 100%;
         height: auto;
-        padding: 15px;
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .sidebar-logo {
-        margin-bottom: 15px;
+        margin-bottom: 0;
+        padding-left: 0;
     }
 
     .sidebar-menu {
+        order: 3;
+        width: 100%;
         flex-direction: row;
-        flex-wrap: wrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .menu-item {
+        width: auto;
+        white-space: nowrap;
+        padding: 9px 13px;
+        font-size: 13px;
     }
 
     .sidebar-rodape {
-        margin-top: 10px;
+        margin-top: 0;
     }
 
     .conteudo-principal {
         margin-left: 0;
-        padding: 22px 15px;
+        padding: 24px 16px;
     }
 
     .dash-topo {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 26px;
     }
 
-    .grid-resumo {
-        gap: 10px;
+    .dash-topo h1 {
+        font-size: 24px;
     }
 
-    .grid-resumo .card {
-        min-height: 130px;
-        padding: 16px;
+    .dash-topo .btn-primario {
+        width: 100%;
     }
 
-    .numero-grande,
-    .numero-card {
-        font-size: 25px;
+    .card {
+        padding: 18px;
     }
 
     .progresso-mensal {
@@ -700,8 +684,29 @@ a {
         width: 100%;
     }
 
-    .card {
-        padding: 17px;
+    .modal-botoes {
+        flex-direction: column-reverse;
     }
 
+    .btn-cancelar,
+    .btn-confirmar-sair {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .grid-resumo .card {
+        min-height: 120px;
+    }
+
+    .numero-grande,
+    .numero-card {
+        font-size: 25px;
+    }
 }
