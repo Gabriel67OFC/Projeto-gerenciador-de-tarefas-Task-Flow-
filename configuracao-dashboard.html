@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações | TaskFlow</title>
+    <link rel="stylesheet" href="src/css/configuracao-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+
 </head>
 
 <body>
 
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="sidebar-logo">
-            <a href="#">TeskFlow</a>
+            <a href="#">TaskFlow</a>
         </div>
-    
 
         <nav class="sidebar-menu" aria-label="Menu do dashboard">
             <a href="dashboard.html" class="menu-item">Dashboard</a>
@@ -26,18 +30,21 @@
         <div class="sidebar-rodape">
             <button type="button" class="menu-item menu-sair" id="btn-sair">Sair da conta</button>
         </div>
-    </aside>    
+    </aside>
 
-
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo-principal">
+
         <header class="config-topo">
             <div>
                 <h1>Configurações</h1>
-                <p>Gerencie seus dados pessoais e preferências do TaskFlow</p>
+                <p>Gerencie seus dados pessoais e preferências do TaskFlow.</p>
             </div>
         </header>
 
         <div class="config-container">
+
+            <!-- BLOCO 1: PERFIL -->
             <section class="card">
                 <div class="card-cabecalho">
                     <div>
@@ -62,21 +69,115 @@
                         </label>
 
                         <label>
-                            Nome completo
+                            E-mail
                             <input type="email" value="usuario@taskflow.com" required>
                         </label>
                     </div>
 
                     <div class="form-acoes">
                         <button type="submit" class="btn-primario">Salvar alterações</button>
-                            
-
                     </div>
                 </form>
             </section>
+
+            <!-- BLOCO 2: PREFERÊNCIAS E NOTIFICAÇÕES -->
+            <section class="card">
+                <div class="card-cabecalho">
+                    <div>
+                        <h3>Preferências e notificações</h3>
+                        <p>Personalize como você recebe alertas de prazos.</p>
+                    </div>
+                </div>
+
+                <div class="lista-opcoes">
+                    <div class="opcao-item">
+                        <div>
+                            <strong>Alertas de prazos próximos</strong>
+                            <span>Receber aviso antes de uma tarefa vencer.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="opcao-item">
+                        <div>
+                            <strong>Sincronização com Google Agenda</strong>
+                            <span>Manter eventos conectados com sua conta Google.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="opcao-item">
+                        <div>
+                            <strong>Resumo semanal de produtividade</strong>
+                            <span>Exibir relatório automático toda segunda-feira.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCO 3: SEGURANÇA -->
+            <section class="card">
+                <div class="card-cabecalho">
+                    <div>
+                        <h3>Segurança</h3>
+                        <p>Atualize sua senha de acesso.</p>
+                    </div>
+                </div>
+
+                <form id="form-senha" class="form-config">
+                    <div class="grid-campos">
+                        <label>
+                            Nova senha
+                            <input type="password" placeholder="••••••••">
+                        </label>
+
+                        <label>
+                            Confirmar nova senha
+                            <input type="password" placeholder="••••••••">
+                        </label>
+                    </div>
+
+                    <div class="form-acoes">
+                        <button type="submit" class="btn-primario">Atualizar senha</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- BLOCO 4: ZONA DE PERIGO -->
+            <section class="card card-perigo">
+                <div class="card-cabecalho">
+                    <div>
+                        <h3>Zona de perigo</h3>
+                        <p>Ações irreversíveis na sua conta.</p>
+                    </div>
+                    <button type="button" class="btn-perigo">Excluir conta</button>
+                </div>
+            </section>
+
         </div>
     </main>
 
+    <!-- MODAL DE SAÍDA -->
+    <dialog id="modal-sair" class="modal-sair">
+        <div class="modal-conteudo">
+            <h3>Sair da conta?</h3>
+            <p>Você precisará fazer login novamente para acessar suas tarefas e seu calendário.</p>
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar</button>
+                <a href="pgn-inicial.html" class="btn-confirmar-sair">Sair da conta</a>
+            </div>
+        </div>
+    </dialog>
 
 </body>
 
