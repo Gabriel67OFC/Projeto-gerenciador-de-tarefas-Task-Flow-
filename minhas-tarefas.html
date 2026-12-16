@@ -3,6 +3,9 @@
 <html lang="pt-BR">
 
 <head>
+    <script src="src/js/sair.js" defer></script>
+    <script src="src/js/storage.js" defer></script>
+    <script src="src/js/tarefas.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas tarefas | TaskFlow</title>
@@ -361,40 +364,6 @@
         </form>
 
     </dialog>
-
-
-    <!-- MODAL: CONFIRMAÇÃO DE SAÍDA -->
-    <dialog id="modal-sair" class="modal-sair">
-
-        <div class="modal-conteudo">
-
-            <h2>Sair da conta?</h2>
-
-            <p>
-                Você precisará fazer login novamente para acessar
-                suas tarefas e seu calendário.
-            </p>
-
-            <div class="modal-botoes">
-
-                <button type="button" id="btn-cancelar"
-                    class="btn-cancelar">
-                    Cancelar
-                </button>
-
-                <a href="pgn-inicial.html" class="btn-confirmar-sair">
-                    Sair da conta
-                </a>
-
-            </div>
-
-        </div>
-
-    </dialog>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="js/minhas-tarefas.js" defer></script>
 
 </body>
 </html>
