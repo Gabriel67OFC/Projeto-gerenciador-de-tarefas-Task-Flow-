@@ -14,7 +14,7 @@ Uma plataforma web para organizar tarefas, prazos e metas da rotina de **estudos
 
 ---
 
-## Tema escolhido e descrição do site
+## Tema escolhido
 
 **Tema:** gerenciador de tarefas e produtividade.
 
