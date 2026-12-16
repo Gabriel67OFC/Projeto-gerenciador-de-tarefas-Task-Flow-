@@ -1,5 +1,5 @@
 const keySessao = "lembraUsuario" 
-const paginaInicial = "pgn-inicial.html"
+const paginaInicial = "index.html"
 
 const btnSair = document.getElementById("btn-sair")
 
